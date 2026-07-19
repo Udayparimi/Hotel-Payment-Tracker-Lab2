@@ -52,6 +52,6 @@ LAB 2/
 Barun Mazumder
 
 ## Academic Information
-Course: Web Application Development Lab
+Course: Full Stack Development
 
 Lab: Lab 2 – Hotel Payment Tracker
