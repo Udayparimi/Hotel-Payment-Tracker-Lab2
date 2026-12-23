@@ -1,17 +1,39 @@
-# Hotel payment tracker
+# HotelPay · Lab 2 · Recording charges
 
-Record payments and search the ledger by guest name.
+**How does a new charge change the balance at reception?** This first editable version focuses on payment entry, guest search and a totals-only CSV. Staff can move between the ledger and reports without a server.
 
-## Start locally
+<a href="docs/review/desktop.webp"><img width="75%" src="docs/review/desktop.webp" alt="Guest ledger with paid and pending sample transactions"></a> <a href="docs/review/mobile.webp"><img width="22%" src="docs/review/mobile.webp" alt="Guest ledger with paid and pending sample transactions on a phone"></a>
 
-Run `python -m http.server 8000 --bind 127.0.0.1` in this directory. Open http://127.0.0.1:8000/payments.html in your browser. Styles and icons work offline.
+*Fictional payment records in a local browser demo · [Desktop](docs/review/desktop.webp) · [Mobile](docs/review/mobile.webp)*
 
-Use fictional data only. Records last for the browser tab session. Earlier local storage records are left untouched. Use a single tab as you navigate the pages.
+## How it works
 
-## Check the ledger
+The payment form validates each entry. Browser session storage carries records between HTML pages. Search and status filters determine the visible totals.
 
-Add one paid and one pending payment for different guests. Search for either name and verify that the summary follows the matching rows. **Download totals** saves a CSV with counts and rupee totals by status. It excludes guest names and room numbers.
+**Collected revenue** includes Paid rows only. **Pending** is the outstanding balance. **Billed** is the sum of the two. This project records payments and does not process money.
 
-## Offline styling
+## Run locally
 
-The bundled utilities.css contains Tailwind CSS 3.4.19 (MIT license in the file) and original SVG line icons. No third-party script or web font is required. When adding utility classes, rebuild the Tailwind section with the Tailwind CLI using the content glob `./*.html,./js/*.js,./summary.js` and preserve the license and icon rules.
+Use a modern browser and Python 3. From the repository root run the following. There is no build or database setup.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/payments.html`. Use a fresh tab for each demo.
+
+## Try it and verify
+
+1. Open Payments. Record ₹600 as Paid and ₹350 as Pending for two fictional guests.
+2. Check ₹950 billed and ₹600 collected. Select Pending. The matching balance should be ₹350 and collected revenue should be zero.
+3. Clear filters. Search for a missing guest to check the empty state, then restore the full ledger.
+
+## Privacy and persistence
+
+Use fictional records. Closing the tab can discard the session. Browser storage provides no access control. Keep any downloaded reports private. There are no server accounts or durable guest records to back up. Git stores the source. Retain an independent copy of any approved exports.
+
+**Next step** · Test the export against empty and mixed-status selections.
+
+### Media and license
+
+The screenshots show this project running locally. The bundled utilities include Tailwind CSS 3.4.19 under MIT with its notice in the CSS and original line icons. Dependencies retain their own licenses. No standalone project license is included. Ask the author before redistribution.
